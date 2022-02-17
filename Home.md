@@ -1,8 +1,8 @@
 Welcome to the UKmon-shared wiki!
-```mermaid
+'''mermaid
 graph TD;
 a-->b;
 a-->c;
 b-->d;
-```
+'''
 
