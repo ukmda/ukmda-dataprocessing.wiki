@@ -4,11 +4,15 @@
 To deploy the code you will need three things
 
 * Access to our AWS account - contact [me](mailto:markmcintyre99@googlemail.com) and I will provide you with the keys you require.
-* An SSH key for our server - again, contact me to arrange this. I strongly recommend that you create a dedicated SSH key pair for this and send me the public half. 
+* An SSH key for our server - again, contact me to arrange this. I strongly recommend that you create a dedicated SSH key pair and send me the public half rather than reusing an existing key. 
 * A local environment capable of running ansible, either:
-  * A linux PC; or
-  * A windows PC with WSL2 installed
-  * Python miniconda 
+  * A linux PC (any recent version will do); or
+  * A windows PC with WSL2 installed; and
+  * Python miniconda - latest version for your platform.
+  * Familiarity with Bash shell scripts. 
+  * Programming experience in Python with knowledge of pandas, numpy and matplotlib.
+
+If any of the above is Greek to you, feel free to ask me for more information. 
 
 ## Set up Local Environment
 Run the following steps in a suitable local folder (for example `c:\dev\`)
@@ -25,7 +29,9 @@ THERE MAY BE OTHER GOTCHAS HERE, NEED TO CHECK!
 
 ## Structure of the Code
 As noted [elsewhere](repository-contents.md), the code for the Archive data processing and calculations are all held in the `archive` folder. 
+
 To build and test the code you will need to create some local environment variables. 
+
 TODO: more to come here
 
 ## Deployment
