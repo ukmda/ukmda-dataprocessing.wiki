@@ -1,11 +1,11 @@
 # How to Build and Deploy the Code
 
 ## Prerequisites
-To deploy the code you will need three things
+To deploy the code you will need the following: 
 
-* Access to our AWS account - contact [me](mailto:markmcintyre99@googlemail.com) and I will provide you with the keys you require.
 * Familiarity with Bash shell scripts. 
 * Programming experience in Python with knowledge of pandas, numpy and matplotlib.
+* Access to our AWS account - contact [me](mailto:markmcintyre99@googlemail.com) and I will provide you with the keys you require.
 * An SSH key for our server - again, contact me to arrange this. I strongly recommend that you create a dedicated SSH key pair and send me the public half rather than reusing an existing key. 
 * Python miniconda installed locally. 
 * A local environment capable of running ansible, either:
