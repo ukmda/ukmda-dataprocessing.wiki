@@ -9,9 +9,10 @@ To deploy the code you will need the following:
 * An SSH key for our server - again, contact me to arrange this. I strongly recommend that you create a dedicated SSH key pair and send me the public half rather than reusing an existing key. 
 * Python miniconda installed locally. 
 * A local environment capable of running ansible, either:
-  * A linux PC (any recent version will do); or
-  * A windows PC with WSL2 installed
-  * NB: if you're using WSL2, its ok for miniconda to be installed under Windows only. However, installing under both WSL and Win is helpful. 
+  * A linux PC - ubuntu recommended, debian will be ok; or
+  * A windows PC with WSL2/Ubuntu installed. WSL v2 is required to build the docker containers.
+
+Note that if you're using WSL2, its ok for miniconda to be installed under Windows only though installing under both WSL2 and Win is helpful. 
 
 If any of the above is Greek to you, feel free to ask me for more information. Your learning curve is going to be steeper but more interesting and fun! 
 
