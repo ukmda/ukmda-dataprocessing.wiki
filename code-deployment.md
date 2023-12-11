@@ -4,26 +4,30 @@
 To deploy the code you will need three things
 
 * Access to our AWS account - contact [me](mailto:markmcintyre99@googlemail.com) and I will provide you with the keys you require.
+* Familiarity with Bash shell scripts. 
+* Programming experience in Python with knowledge of pandas, numpy and matplotlib.
 * An SSH key for our server - again, contact me to arrange this. I strongly recommend that you create a dedicated SSH key pair and send me the public half rather than reusing an existing key. 
+* Python miniconda installed locally. 
 * A local environment capable of running ansible, either:
   * A linux PC (any recent version will do); or
-  * A windows PC with WSL2 installed; and
-  * Python miniconda - latest version for your platform.
-  * Familiarity with Bash shell scripts. 
-  * Programming experience in Python with knowledge of pandas, numpy and matplotlib.
+  * A windows PC with WSL2 installed
+  * NB: if you're using WSL2, its ok for miniconda to be installed under Windows only. However, installing under both WSL and Win is helpful. 
 
-If any of the above is Greek to you, feel free to ask me for more information. 
+If any of the above is Greek to you, feel free to ask me for more information. Your learning curve is going to be steeper but more interesting and fun! 
 
 ## Set up Local Environment
 Run the following steps in a suitable local folder (for example `c:\dev\`)
 ``` bash
+git clone https://github.com/ukmda/ukmda-dataprocessing.git
 conda create -n ukmon-shared python=3.8
 conda activate ukmon-shared
-git clone https://github.com/ukmda/ukmda-dataprocessing.git
 git install -r ukmda-dataprocessing/archive/requirements.txt
 conda install cartopy 
 ```
-Cartopy must be installed from Conda as there's no pypi build that is compatible. 
+Notes:
+* Cartopy must be installed from Conda as there's no pypi build that is compatible. 
+* I recommend creating the Python env under both WSL2 and Windows, to provide maximum flexability. 
+
 
 THERE MAY BE OTHER GOTCHAS HERE, NEED TO CHECK!
 
