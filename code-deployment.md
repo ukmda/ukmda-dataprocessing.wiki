@@ -4,19 +4,20 @@
 To deploy the code you will need the following: 
 
 * Familiarity with Bash shell scripts. 
+* A Mac, Linux or Windows 10/11 desktop. If you're using Windows you will also need Windows Subsystem for Linux v2 (WSL2) enabled.
 * Programming experience in Python with knowledge of pandas, numpy and matplotlib.
 * Access to our AWS account - contact [me](mailto:markmcintyre99@googlemail.com) and I will provide you with the keys you require.
-* An SSH key for our server - again, contact me to arrange this. I strongly recommend that you create a dedicated SSH key pair and send me the public half rather than reusing an existing key. 
+* An SSH key for our server - again, contact me to arrange this. Please create a dedicated SSH key pair and send me the public half. 
 * Python miniconda installed locally. 
-* A local environment capable of running ansible, either:
-  * A linux PC - ubuntu recommended, debian will be ok; or
-  * A windows PC with WSL2/Ubuntu installed. WSL v2 is required to build the docker containers.
+* A local environment capable of running ansible.
 
 Note that if you're using WSL2, its ok for miniconda to be installed under Windows only though installing under both WSL2 and Win is helpful. 
 
 If any of the above is Greek to you, feel free to ask me for more information. Your learning curve is going to be steeper but more interesting and fun! 
 
 ## Set up Local Environment
+install miniconda as explained [here](https://docs.anaconda.com/free/miniconda/miniconda-install/).
+
 Run the following steps in a suitable local folder (for example `c:\dev\`)
 ``` bash
 git clone https://github.com/ukmda/ukmda-dataprocessing.git
@@ -27,10 +28,7 @@ conda install cartopy
 ```
 Notes:
 * Cartopy must be installed from Conda as there's no pypi build that is compatible. 
-* I recommend creating the Python env under both WSL2 and Windows, to provide maximum flexability. 
-
-
-THERE MAY BE OTHER GOTCHAS HERE, NEED TO CHECK!
+* I recommend creating the Python env under both WSL2 and Windows to provide maximum flexability. So you'd need to run the last four steps above in a Bash shell as well as in Powershell or CMD. 
 
 ## Structure of the Code
 As noted [elsewhere](repository-contents.md), the code for the Archive data processing and calculations are all held in the `archive` folder. 
