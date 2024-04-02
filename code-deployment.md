@@ -1,7 +1,7 @@
 # How to Build and Deploy the Code
 
 ## Prerequisites
-To deploy the code you will need the following: 
+To maintain, build and deploy the code you will need the following: 
 
 * Familiarity with Bash shell scripts. 
 * A Mac, Linux or Windows 10/11 desktop. If you're using Windows you will also need Windows Subsystem for Linux v2 (WSL2) enabled.
