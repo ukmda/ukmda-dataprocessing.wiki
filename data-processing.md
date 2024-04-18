@@ -32,15 +32,17 @@ The batch loads the last three days' worth of science data and performs a correl
 
 *  Once candidate groups have been identified the second stage correlator is initiated. 
    *  Each group can be analysed independently but there may be more than 1000 groups, so a parallel compute approach is employed using Amazon Elastic Container Service (ECS) and a Docker image `trajsolver` that has been built containing the Correlator.  
-   *  The candidates are randomly divided into bunches of twenty, and for each bunch, a container is launched in ECS to run the Monte-Carlo simulations for each of the candidate groups in the bunch. The container loads the pickle files saved earlier and performs the full Monte-Carlo analysis on each one. 
-   *  When a container has finished processing its candidate groups, it pushes any successful solutions directly to the website and to the shared datastore. This triggers an AWS Lambda function that uses another container `GetExtraFiles` to create the orbit webpage and additional files required for that page.  
+   *  The candidates are randomly divided into bunches of twenty, and for each bunch, a container is launched in ECS. The container loads the pickle files saved earlier and performs the full Monte-Carlo analysis on each one. Many, possibly even all, may fail to be solved at this stage. This is normal. 
+   *  When a container has finished processing its candidate groups, it pushes any successful solutions directly to the website and to the shared datastore. This triggers an AWS Lambda function that uses another container `GetExtraFilesV2` to create the orbit webpage and additional files required for that page. 
    *  The containers use Fargate serverless compute, and are started on-demand and destroyed automatically once complete. During busy meteor showers, as many as 2000 containers may be launched, each making use of 4GB of memory and 4 cores, ie a of around 8,000 cores and 8TB memory. Nevertheless, the cost is generally less than $5 per day. 
 
 ### Consolidating the Data
 Once the correlator has completed, the data are consolidated into two main sets of files: 
-The single-station data are consolidated in `matches/single` and `matches/singlepq` in a format similar to the UFO format CSV but adding extra columns for shower, image filename and a datestamp. These extra columns are created by a Lambda function `ftpToUkmon` that is triggered when a station uploads the FTPdetectInfo file. 
-The matched events output by the solver are consolidated in in `matches/matched` and `matches/matchedpq` 
+* The single-station data are consolidated in `matches/single` and `matches/singlepq` in a format similar to the UFO format CSV but adding extra columns for shower, image filename and a datestamp. These extra columns are created by a Lambda function `ftpToUkmon` that is triggered when a station uploads the FTPdetectInfo file. 
+* The matched events output by the solver are consolidated in in `matches/matched` and `matches/matchedpq`   
+
 Both datasets are stored in CSV and Apache parquet format. The Parquet versions are used to generate the reports. The CSV versions are used to populate a mariadb database and some of the downloadable CSV reports available on the website. 
+
 Matched data consolidation can be compute intensive, and so if the number of solutions is large then the calculation server is restarted and used to consolidate the data. 
 
 ### Reports
@@ -51,7 +53,7 @@ The report generation is not compute intensive and is run on a 2-core server wit
 Diagrams of the process can be seen [here](https://github.com/ukmda/ukmda-dataprocessing/blob/master/archive/README.md)
 
 ### APIs and Data Access
-Data can be downloaded in CSV format from the website. However there are also a number of APIs which are documented on the website. These use AWS's API Gateway and Lambda functions to retrieve data from the Parquet files. The majority of the APIs are created using AWS SAM. 
+Data can be downloaded in CSV format from the website. However there are also a number of APIs which are documented on the website. These use AWS's API Gateway and Lambda functions to retrieve data. The majority of the APIs are created using AWS SAM. 
 
 * fetchECSV: allows the consumer to download a single-station detection in ECSV format  
 * getLiveImages: allows the consumer to download images from the livestream. Also used by the Livestream function on the website  
