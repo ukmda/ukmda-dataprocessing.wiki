@@ -24,15 +24,17 @@ Take a look at the function `uploadOneFileUKMon` [here](https://github.com/markm
 Data processing is triggered by a batch job `cronjobs/nightlyJob.sh` that runs 150 minutes after dawn in the central UK (Oxford). The batch logs to Cloudwatch the local syslog, and to file in `prod/logs` on the server. Additionally, the previous night's log is copied to the website.  The batch process automatically adjusts its own start time each day so as to keep pace with sunrise. 
 
 The batch loads the last three days' worth of science data and performs a correlation to find matched events. The last three days are always rescanned so that we capture any late-uploading cameras. The correlator uses an adaptation the WMPL model explained in [this](https://academic.oup.com/mnras/article/491/2/2688/5626361) paper published in MNRAS in 2020. The mathemetics is identical, but we have adapted it to be a two-stage process:
-*  First, all detections for the last three days are scanned for potential matches. Detections are a candidate match if the events are within a ten second window and the cameras' fields of view overlap. Within each group of potential matches, each pairing of stations is subjected to intersecting-planes and lines-of-sight analysis to determine if the pairing is physically realistic. For example the meteor must be travelling downwards in an approximately straight line, with realistic speed and acceleration, and at a realistic height. If after these checks, there are still at least two viable stations in the group, it is marked as a candidate grouping. 
-The number of checks goes up rapidly with the number of potential matches in a group. For example a two-station group would require one check, whereas a five-station group would require ten, and a ten station group would require 90! 
-Candidate groups that pass the test are saved to disk in Python pickle format for later processing. 
-This stage of correlation is compute-intensive as it must load and scan all available data for three days, which could amount to tens of thousands of observations. It is therefore run on a 16-core server that is started for the job and stopped immediately afterwards to reduce cost.
+*  First, all detections for the last three days are scanned for potential matches. 
+   * Detections are a candidate match if the events are within a ten second window and the cameras' fields of view overlap. Within each group of potential matches, each pairing of stations is subjected to intersecting-planes and lines-of-sight analysis to determine if the pairing is physically realistic. For example the meteor must be travelling downwards in an approximately straight line, with realistic speed and acceleration, and at a realistic height. If after these checks, there are still at least two viable stations in the group, it is marked as a candidate grouping. 
+   *  The number of checks goes up rapidly with the number of potential matches in a group. For example a two-station group would require one check, whereas a five-station group would require ten, and a ten station group would require 90! 
+   * Candidate groups that pass the test are saved to disk in Python pickle format for later processing. 
+   * This stage of correlation is compute-intensive as it must load and scan all available data for three days, which could amount to tens of thousands of observations. It is therefore run on a 16-core server that is started for the job and stopped immediately afterwards to reduce cost.
 
-*  Once candidate groups have been identified the second stage correlator is initiated. Each group can be analysed independently but there may be more than 1000 groups, so a parallel compute approach is employed using Amazon Elastic Container Service (ECS) and a Docker image `trajsolver` that has been built containing the Correlator.  
-The candidates are randomly divided into bunches of twenty, and for each bunch, a container is launched in ECS to run the Monte-Carlo simulations for each of the candidate groups in the bunch. The container loads the pickle files saved earlier and performs the full Monte-Carlo analysis on each one. 
-When a container has finished processing its candidate groups, it pushes any successful solutions directly to the website and to the shared datastore. This triggers an AWS Lambda function that uses another container `GetExtraFiles` to create the orbit webpage and additional files required for that page.  
-The containers use Fargate serverless compute, and are started on-demand and destroyed automatically once complete. During busy meteor showers, as many as 2000 containers may be launched, each making use of 4GB of memory and 4 cores, ie a of around 8,000 cores and 8TB memory. Nevertheless, the cost is generally less than $5 per day. 
+*  Once candidate groups have been identified the second stage correlator is initiated. 
+   *  Each group can be analysed independently but there may be more than 1000 groups, so a parallel compute approach is employed using Amazon Elastic Container Service (ECS) and a Docker image `trajsolver` that has been built containing the Correlator.  
+   *  The candidates are randomly divided into bunches of twenty, and for each bunch, a container is launched in ECS to run the Monte-Carlo simulations for each of the candidate groups in the bunch. The container loads the pickle files saved earlier and performs the full Monte-Carlo analysis on each one. 
+   *  When a container has finished processing its candidate groups, it pushes any successful solutions directly to the website and to the shared datastore. This triggers an AWS Lambda function that uses another container `GetExtraFiles` to create the orbit webpage and additional files required for that page.  
+   *  The containers use Fargate serverless compute, and are started on-demand and destroyed automatically once complete. During busy meteor showers, as many as 2000 containers may be launched, each making use of 4GB of memory and 4 cores, ie a of around 8,000 cores and 8TB memory. Nevertheless, the cost is generally less than $5 per day. 
 
 ### Consolidating the Data
 Once the correlator has completed, the data are consolidated into two main sets of files: 
@@ -51,10 +53,10 @@ Diagrams of the process can be seen [here](https://github.com/ukmda/ukmda-datapr
 ### APIs and Data Access
 Data can be downloaded in CSV format from the website. However there are also a number of APIs which are documented on the website. These use AWS's API Gateway and Lambda functions to retrieve data from the Parquet files. The majority of the APIs are created using AWS SAM. 
 
-* fetchECSV: allows the consumer to download a single-station detection in ECSV format
-* getLiveImages: allows the consumer to download images from the livestream. Also used by the Livestream function on the website
+* fetchECSV: allows the consumer to download a single-station detection in ECSV format  
+* getLiveImages: allows the consumer to download images from the livestream. Also used by the Livestream function on the website  
 * matchPickle: allows the consumer to download the solution for a matched set of events, in Python Pickle format
-* searchArchive: this is used by the Search function on the website. 
+* searchArchive: this is used by the Search function on the website.  
 * fireballApi: allows the consumer to download any FF, FR, platepar or .config files we have that match a given date/time. This function also has a PUT method that allows the upload of a fireball solution in zip form, provided the user has an API key. The zip file should contain the trajectory pickle a folder `jpgs` containing any images (jpg or png) and a folder `mp4s` containing any videos (mp4 or mov). 
 
 ### Languages Used
