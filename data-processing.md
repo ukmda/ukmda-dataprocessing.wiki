@@ -37,7 +37,8 @@ The batch loads the last three days' worth of science data and performs a correl
    *  The containers use Fargate serverless compute, and are started on-demand and destroyed automatically once complete. During busy meteor showers, as many as 2000 containers may be launched, each making use of 4GB of memory and 4 cores, ie a of around 8,000 cores and 8TB memory. Nevertheless, the cost is generally less than $5 per day. 
 
 ### Consolidating the Data
-Once the correlator has completed, the data are consolidated into two main sets of files: 
+Once the correlator has completed, the data are consolidated into three main sets of files: 
+* A combined trajectory database `processed_trajectories.json` is created. Each correlator instance creates its own database which must be merged back into the master copy so that future runs are aware of all solutions. 
 * The single-station data are consolidated in `matches/single` and `matches/singlepq` in a format similar to the UFO format CSV but adding extra columns for shower, image filename and a datestamp. These extra columns are created by a Lambda function `ftpToUkmon` that is triggered when a station uploads the FTPdetectInfo file. 
 * The matched events output by the solver are consolidated in in `matches/matched` and `matches/matchedpq`   
 
